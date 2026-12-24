@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Meera &amp; Aarav — Live Guest Dashboard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+
+  <style>
+    /* ======================================================================
+       Konkan Minimalist RSVP Dashboard — Scoped Layout & Components
+       ====================================================================== */
+    .dash-body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(circle at 92% 4%, rgba(200, 169, 106, 0.14), transparent 36%),
+        radial-gradient(circle at 6% 18%, rgba(44, 76, 59, 0.05), transparent 38%),
+        var(--bg-ivory);
+    }
+
+    .dash-wrap {
+      width: 100%;
+      max-width: 1220px;
+      margin-inline: auto;
+      padding-inline: 18px;
+    }
+
+    /* Top Header */
+    .dash-header {
+      border-bottom: 1px solid var(--gold-hairline);
+      background-color: rgba(250, 247, 242, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .dash-header__inner {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding-block: 20px;
+    }
+
+    .dash-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .dash-brand__eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+    }
+
+    .dash-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--konkan-green);
+      box-shadow: 0 0 0 3px rgba(44, 76, 59, 0.16);
+      flex-shrink: 0;
+    }
+
+    .dash-brand__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.65rem, 4vw, 2.3rem);
+      font-weight: 500;
+      line-height: 1.1;
+      color: var(--konkan-green);
+    }
+
+    .dash-brand__title span {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .dash-brand__updated {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .dash-header__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dash-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 42px;
+      padding: 9px 18px;
+      border-radius: var(--radius-pill);
+      border: 1px solid transparent;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition:
+        background-color var(--transition-base),
+        border-color var(--transition-base),
+        color var(--transition-base),
+        transform var(--transition-base),
+        opacity var(--transition-base);
+    }
+
+    .dash-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .dash-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .dash-btn:disabled {
+      opacity: 0.52;
+      cursor: not-allowed;
+    }
+
+    .dash-btn--refresh {
+      background-color: var(--konkan-green);
+      border-color: var(--konkan-green);
+      color: var(--bg-ivory);
+    }
+
+    .dash-btn--refresh:hover:not(:disabled) {
+      background-color: var(--konkan-green-dark);
+      border-color: var(--konkan-green-dark);
+    }
+
+    .dash-btn--export {
+      background-color: var(--bg-card);
+      border-color: var(--gold-hairline-strong);
+      color: var(--terracotta);
+    }
+
+    .dash-btn--export:hover:not(:disabled) {
+      background-color: var(--terracotta);
+      border-color: var(--terracotta);
+      color: var(--bg-ivory);
+    }
+
+    .is-spinning {
+      animation: dashSpin 900ms linear infinite;
+    }
+
+    @keyframes dashSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Main Content */
+    .dash-main {
+      flex: 1;
+      padding-block: 28px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Error Alert Banner */
+    .dash-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(160, 78, 58, 0.35);
+      background-color: var(--terracotta-soft);
+      color: var(--terracotta-dark);
+      font-size: 0.88rem;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .kpi-card {
+      position: relative;
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold-hairline);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 18px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2.5px;
+      background-color: var(--gold);
+    }
+
+    .kpi-card--peak::before {
+      background: linear-gradient(90deg, var(--konkan-green), var(--gold), var(--terracotta));
+    }
+
+    .kpi-card--bride::before {
+      background-color: var(--terracotta);
+    }
+
+    .kpi-card--groom::before {
+      background-color: var(--konkan-green);
+    }
+
+    .kpi-card__label {
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .kpi-card__value-row {
+      margin-top: 10px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-card__value {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 5vw, 2.85rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--ink-primary);
+    }
+
+    .kpi-card--bride .kpi-card__value {
+      color: var(--terracotta);
+    }
+
+    .kpi-card--groom .kpi-card__value {
+      color: var(--konkan-green);
+    }
+
+    .kpi-card__pct {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-card__pct--bride {
+      background-color: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    .kpi-card__pct--groom {
+      background-color: var(--konkan-green-soft);
+      color: var(--konkan-green);
+    }
+
+    .kpi-card__sub {
+      margin-top: 8px;
+      font-size: 0.79rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .panel {
+      background-color: var(--bg-card);
+      border: 1px solid var(--gold-hairline);
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .panel__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--gold-hairline);
+    }
+
+    .panel__eyebrow {
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .panel__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.45rem, 3vw, 1.8rem);
+      font-weight: 500;
+      color: var(--konkan-green);
+    }
+
+    .panel__meta {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .chart-stage {
+      position: relative;
+      height: 290px;
+      width: 100%;
+    }
+
+    .chart-stage--doughnut {
+      height: 260px;
+      max-width: 340px;
+      margin-inline: auto;
+    }
+
+    .doughnut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      text-align: center;
+      padding-bottom: 24px;
+    }
+
+    .doughnut-center__num {
+      font-family: var(--font-serif);
+      font-size: 2.25rem;
+      font-weight: 600;
+      line-height: 1;
+      color: var(--konkan-green);
+    }
+
+    .doughnut-center__lbl {
+      margin-top: 4px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .chart-empty {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      background-color: rgba(255, 253, 249, 0.88);
+      border: 1px dashed var(--gold-hairline-strong);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .chart-empty__title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      color: var(--konkan-green);
+    }
+
+    .chart-empty__sub {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .chart-legend-strip {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* Controls Bar (Search + Filter Pills) */
+    .table-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+    }
+
+    .search-box__icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--ink-muted);
+      pointer-events: none;
+    }
+
+    .search-box__input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 38px 10px 40px;
+      border: 1px solid var(--gold-hairline-strong);
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-ivory);
+      font-size: 0.88rem;
+      color: var(--ink-primary);
+      transition: border-color var(--transition-base), background-color var(--transition-base);
+    }
+
+    .search-box__input::placeholder {
+      color: var(--ink-muted);
+    }
+
+    .search-box__input:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      background-color: var(--white);
+    }
+
+    .search-box__clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 1rem;
+    }
+
+    .search-box__clear:hover {
+      background-color: var(--terracotta-soft);
+      color: var(--terracotta);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--gold-hairline-strong);
+      background-color: var(--bg-ivory);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition:
+        background-color var(--transition-base),
+        border-color var(--transition-base),
+        color var(--transition-base);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--konkan-green);
+      color: var(--konkan-green);
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--konkan-green);
+      border-color: var(--konkan-green);
+      color: var(--bg-ivory);
+    }
+
+    .filter-pill__count {
+      font-size: 0.72rem;
+      opacity: 0.78;
+    }
+
+    /* Guest List Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--gold-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--white);
+    }
+
+    .guest-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      text-align: left;
+      font-size: 0.87rem;
+    }
+
+    .guest-table thead {
+      background-color: var(--bg-sand);
+      border-bottom: 1px solid var(--gold-hairline-strong);
+    }
+
+    .guest-table th {
+      padding: 13px 14px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--konkan-green);
+      white-space: nowrap;
+    }
+
+    .guest-table th.is-num,
+    .guest-table td.is-num {
+      text-align: center;
+    }
+
+    .guest-table tbody tr {
+      border-bottom: 1px solid rgba(200, 169, 106, 0.24);
+      transition: background-color 160ms ease;
+    }
+
+    .guest-table tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    .guest-table tbody tr:hover {
+      background-color: rgba(250, 247, 242, 0.75);
+    }
+
+    .guest-table td {
+      padding: 14px;
+      vertical-align: middle;
+      color: var(--ink-primary);
+    }
+
+    .guest-name {
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .side-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.74rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .side-badge--bride {
+      background-color: var(--terracotta-soft);
+      color: var(--terracotta);
+      border: 1px solid rgba(160, 78, 58, 0.22);
+    }
+
+    .side-badge--groom {
+      background-color: var(--konkan-green-soft);
+      color: var(--konkan-green);
+      border: 1px solid rgba(44, 76, 59, 0.22);
+    }
+
+    .side-badge--other {
+      background-color: var(--bg-sand);
+      color: var(--ink-secondary);
+      border: 1px solid var(--gold-hairline);
+    }
+
+    .count-chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 26px;
+      padding-inline: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--gold-hairline);
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--ink-primary);
+    }
+
+    .count-zero {
+      color: var(--ink-muted);
+      opacity: 0.55;
+    }
+
+    .max-guests-val {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--konkan-green);
+    }
+
+    .note-cell {
+      max-width: 260px;
+      font-size: 0.84rem;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .note-cell--quote {
+      font-style: italic;
+    }
+
+    .time-cell {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    /* Empty & Loading States */
+    .table-state {
+      padding: 52px 20px;
+      text-align: center;
+      border: 1px dashed var(--gold-hairline-strong);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-ivory);
+    }
+
+    .table-state__icon {
+      width: 44px;
+      height: 44px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-hairline-strong);
+      background-color: var(--bg-card);
+      color: var(--gold);
+      display: grid;
+      place-items: center;
+    }
+
+    .table-state__icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .table-state__title {
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--konkan-green);
+    }
+
+    .table-state__desc {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+      max-width: 420px;
+      margin-inline: auto;
+    }
+
+    .table-state__action {
+      margin-top: 18px;
+    }
+
+    /* Footer */
+    .dash-footer {
+      padding: 28px 20px 36px;
+      text-align: center;
+      border-top: 1px solid var(--gold-hairline);
+      background-color: var(--bg-ivory);
+    }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 680px) {
+      .dash-wrap {
+        padding-inline: 28px;
+      }
+
+      .dash-header__inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .table-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .kpi-card {
+        padding: 24px 22px 22px;
+      }
+
+      .charts-grid {
+        grid-template-columns: 1.45fr 1fr;
+        gap: 22px;
+      }
+
+      .panel {
+        padding: 28px 26px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .is-spinning {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body class="dash-body">
+  <header class="dash-header">
+    <div class="dash-wrap dash-header__inner">
+      <div class="dash-brand">
+        <span class="dash-brand__eyebrow">
+          <span class="dash-live-dot" aria-hidden="true"></span>
+          Konkan Coast · RSVP Tracker
+        </span>
+        <h1 class="dash-brand__title">Meera <span>&amp;</span> Aarav — Live Guest Dashboard</h1>
+        <p class="dash-brand__updated" data-last-updated>Last updated: Loading…</p>
+      </div>
+
+      <div class="dash-header__actions">
+        <button class="dash-btn dash-btn--export" type="button" data-export-csv disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" />
+          </svg>
+          <span>Export CSV</span>
+        </button>
+
+        <button class="dash-btn dash-btn--refresh" type="button" data-refresh-btn>
+          <svg data-refresh-icon viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+          <span data-refresh-label>Refresh Live Data</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="dash-wrap dash-main">
+    <div class="dash-banner" data-error-banner role="alert" hidden>
+      <span data-error-text>Unable to load live RSVP data right now.</span>
+      <button class="dash-btn dash-btn--export" type="button" data-retry-btn>Try Again</button>
+    </div>
+
+    <!-- Top KPI Cards -->
+    <section class="kpi-grid" aria-label="Key RSVP Metrics">
+      <article class="kpi-card">
+        <p class="kpi-card__label">Total Submissions</p>
+        <div class="kpi-card__value-row">
+          <p class="kpi-card__value" data-kpi-submissions>0</p>
+        </div>
+        <p class="kpi-card__sub" data-kpi-submissions-sub>Waiting for responses</p>
+      </article>
+
+      <article class="kpi-card kpi-card--peak">
+        <p class="kpi-card__label">Peak Expected Headcount</p>
+        <div class="kpi-card__value-row">
+          <p class="kpi-card__value" data-kpi-peak>0</p>
+        </div>
+        <p class="kpi-card__sub" data-kpi-peak-sub>Sum of max guests per RSVP</p>
+      </article>
+
+      <article class="kpi-card kpi-card--bride">
+        <p class="kpi-card__label">Bride Side Guests</p>
+        <div class="kpi-card__value-row">
+          <p class="kpi-card__value" data-kpi-bride-count>0</p>
+          <span class="kpi-card__pct kpi-card__pct--bride" data-kpi-bride-pct>0%</span>
+        </div>
+        <p class="kpi-card__sub" data-kpi-bride-sub>0 submissions</p>
+      </article>
+
+      <article class="kpi-card kpi-card--groom">
+        <p class="kpi-card__label">Groom Side Guests</p>
+        <div class="kpi-card__value-row">
+          <p class="kpi-card__value" data-kpi-groom-count>0</p>
+          <span class="kpi-card__pct kpi-card__pct--groom" data-kpi-groom-pct>0%</span>
+        </div>
+        <p class="kpi-card__sub" data-kpi-groom-sub>0 submissions</p>
+      </article>
+    </section>
+
+    <!-- Interactive Charts -->
+    <section class="charts-grid" aria-label="Guest Attendance Charts">
+      <article class="panel">
+        <div class="panel__head">
+          <div>
+            <p class="panel__eyebrow">Event Breakdown</p>
+            <h2 class="panel__title">Expected Guests by Event &amp; Side</h2>
+          </div>
+          <span class="panel__meta" data-event-totals-meta>Pujan 0 · Wedding 0 · Reception 0</span>
+        </div>
+
+        <div class="chart-stage">
+          <canvas id="eventSideChart" aria-label="Stacked bar chart of expected guests by event and side"></canvas>
+          <div class="chart-empty" data-bar-empty hidden>
+            <p class="chart-empty__title">Waiting for first RSVP</p>
+            <p class="chart-empty__sub">Event headcounts will appear once guests respond.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel__head">
+          <div>
+            <p class="panel__eyebrow">Family Share</p>
+            <h2 class="panel__title">Bride vs. Groom Split</h2>
+          </div>
+          <span class="panel__meta">By peak headcount</span>
+        </div>
+
+        <div class="chart-stage chart-stage--doughnut">
+          <canvas id="sideSplitChart" aria-label="Doughnut chart of Bride Side versus Groom Side guests"></canvas>
+          <div class="doughnut-center" data-doughnut-center hidden>
+            <span class="doughnut-center__num" data-doughnut-total>0</span>
+            <span class="doughnut-center__lbl">Peak Guests</span>
+          </div>
+          <div class="chart-empty" data-doughnut-empty hidden>
+            <p class="chart-empty__title">Waiting for first RSVP</p>
+            <p class="chart-empty__sub">Side split will appear once guests respond.</p>
+          </div>
+        </div>
+
+        <div class="chart-legend-strip" aria-hidden="true">
+          <span class="legend-item">
+            <span class="legend-swatch" style="background-color: #A04E3A;"></span>
+            Bride Side
+          </span>
+          <span class="legend-item">
+            <span class="legend-swatch" style="background-color: #2C4C3B;"></span>
+            Groom Side
+          </span>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive Guest List Table -->
+    <section class="panel" aria-labelledby="guest-list-heading">
+      <div class="panel__head">
+        <div>
+          <p class="panel__eyebrow">Directory</p>
+          <h2 id="guest-list-heading" class="panel__title">Guest Responses</h2>
+        </div>
+        <span class="panel__meta" data-table-count>Showing 0 guests</span>
+      </div>
+
+      <div class="table-controls">
+        <div class="search-box">
+          <svg class="search-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M21 21l-4.35-4.35" />
+          </svg>
+          <input
+            class="search-box__input"
+            type="search"
+            placeholder="Search by guest name..."
+            aria-label="Filter guests by name"
+            data-search-input
+          >
+          <button
+            class="search-box__clear"
+            type="button"
+            aria-label="Clear search"
+            data-search-clear
+            hidden
+          >&times;</button>
+        </div>
+
+        <div class="filter-pills" role="group" aria-label="Filter guests by side or event" data-filter-pills>
+          <button class="filter-pill is-active" type="button" data-filter="all">
+            All <span class="filter-pill__count" data-pill-count="all">(0)</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="bride">
+            Bride Side <span class="filter-pill__count" data-pill-count="bride">(0)</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="groom">
+            Groom Side <span class="filter-pill__count" data-pill-count="groom">(0)</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="pujan">
+            Pujan <span class="filter-pill__count" data-pill-count="pujan">(0)</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="wedding">
+            Wedding <span class="filter-pill__count" data-pill-count="wedding">(0)</span>
+          </button>
+          <button class="filter-pill" type="button" data-filter="reception">
+            Reception <span class="filter-pill__count" data-pill-count="reception">(0)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div class="table-state" data-loading-state>
+        <div class="table-state__icon" aria-hidden="true">
+          <svg class="is-spinning" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 1 1-6.22-8.56" />
+          </svg>
+        </div>
+        <h3 class="table-state__title">Loading Live Responses</h3>
+        <p class="table-state__desc">Fetching the latest RSVP entries from the guest sheet…</p>
+      </div>
+
+      <!-- Empty State (Zero RSVPs) -->
+      <div class="table-state" data-empty-state hidden>
+        <div class="table-state__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 3C13.8 7.5 16.5 10.2 21 12C16.5 13.8 13.8 16.5 12 21C10.2 16.5 7.5 13.8 3 12C7.5 10.2 10.2 7.5 12 3Z" />
+          </svg>
+        </div>
+        <h3 class="table-state__title">Waiting for first RSVP</h3>
+        <p class="table-state__desc">
+          No guest responses have been recorded yet. As soon as guests submit an invitation link, they will appear here.
+        </p>
+      </div>
+
+      <!-- No Search/Filter Matches State -->
+      <div class="table-state" data-no-match-state hidden>
+        <h3 class="table-state__title">No Matching Guests</h3>
+        <p class="table-state__desc">Try adjusting your search query or switching to another filter pill.</p>
+        <div class="table-state__action">
+          <button class="dash-btn dash-btn--export" type="button" data-clear-filters>Reset Filters</button>
+        </div>
+      </div>
+
+      <!-- Data Table -->
+      <div class="table-scroll" data-table-wrap hidden>
+        <table class="guest-table">
+          <thead>
+            <tr>
+              <th>Guest Name</th>
+              <th>Side</th>
+              <th class="is-num">Pujan</th>
+              <th class="is-num">Wedding</th>
+              <th class="is-num">Reception</th>
+              <th class="is-num">Max Guests</th>
+              <th>Blessing Note</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody data-guest-tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="dash-footer">
+    <p class="footer__monogram">M <span>&amp;</span> A</p>
+    <p class="footer__meta">Alibaug · Ratnagiri · Konkan Coast · February 2027</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const GOOGLE_SCRIPT_URL =
+        "https://script.google.com/macros/s/AKfycbyp-O8qBKZmSqsWdBc_p7kBF_HG7B2hTekcv07x7aGT3C6FTxZ3r-6eCqdAddMmBZwqa/exec";
+
+      const COLORS = {
+        terracotta: "#A04E3A",
+        konkanGreen: "#2C4C3B",
+        gold: "#C8A96A",
+        goldGrid: "rgba(200, 169, 106, 0.28)",
+        inkSecondary: "#56524B",
+        inkPrimary: "#1F2B24",
+        ivory: "#FAF7F2",
+      };
+
+      const state = {
+        rows: [],
+        filteredRows: [],
+        activeFilter: "all",
+        searchQuery: "",
+        isLoading: false,
+        barChart: null,
+        doughnutChart: null,
+      };
+
+      const els = {};
+
+      function cacheElements() {
+        els.lastUpdated = document.querySelector("[data-last-updated]");
+        els.refreshBtn = document.querySelector("[data-refresh-btn]");
+        els.refreshIcon = document.querySelector("[data-refresh-icon]");
+        els.refreshLabel = document.querySelector("[data-refresh-label]");
+        els.exportBtn = document.querySelector("[data-export-csv]");
+        els.errorBanner = document.querySelector("[data-error-banner]");
+        els.errorText = document.querySelector("[data-error-text]");
+        els.retryBtn = document.querySelector("[data-retry-btn]");
+
+        els.kpiSubmissions = document.querySelector("[data-kpi-submissions]");
+        els.kpiSubmissionsSub = document.querySelector("[data-kpi-submissions-sub]");
+        els.kpiPeak = document.querySelector("[data-kpi-peak]");
+        els.kpiPeakSub = document.querySelector("[data-kpi-peak-sub]");
+        els.kpiBrideCount = document.querySelector("[data-kpi-bride-count]");
+        els.kpiBridePct = document.querySelector("[data-kpi-bride-pct]");
+        els.kpiBrideSub = document.querySelector("[data-kpi-bride-sub]");
+        els.kpiGroomCount = document.querySelector("[data-kpi-groom-count]");
+        els.kpiGroomPct = document.querySelector("[data-kpi-groom-pct]");
+        els.kpiGroomSub = document.querySelector("[data-kpi-groom-sub]");
+
+        els.eventTotalsMeta = document.querySelector("[data-event-totals-meta]");
+        els.barEmpty = document.querySelector("[data-bar-empty]");
+        els.doughnutEmpty = document.querySelector("[data-doughnut-empty]");
+        els.doughnutCenter = document.querySelector("[data-doughnut-center]");
+        els.doughnutTotal = document.querySelector("[data-doughnut-total]");
+
+        els.tableCount = document.querySelector("[data-table-count]");
+        els.searchInput = document.querySelector("[data-search-input]");
+        els.searchClear = document.querySelector("[data-search-clear]");
+        els.filterPills = document.querySelector("[data-filter-pills]");
+        els.loadingState = document.querySelector("[data-loading-state]");
+        els.emptyState = document.querySelector("[data-empty-state]");
+        els.noMatchState = document.querySelector("[data-no-match-state]");
+        els.clearFiltersBtn = document.querySelector("[data-clear-filters]");
+        els.tableWrap = document.querySelector("[data-table-wrap]");
+        els.tbody = document.querySelector("[data-guest-tbody]");
+      }
+
+      function toNonNegInt(value) {
+        const n = Number(value);
+        return Number.isFinite(n) && n > 0 ? Math.round(n) : 0;
+      }
+
+      function normalizeSide(rawSide) {
+        const text = String(rawSide || "").trim();
+        const lower = text.toLowerCase();
+        if (lower.includes("bride")) return "Bride Side";
+        if (lower.includes("groom")) return "Groom Side";
+        return text || "Unspecified";
+      }
+
+      function normalizeRow(raw) {
+        if (!raw || typeof raw !== "object") return null;
+
+        const guestName = String(
+          raw.guest_name ?? raw.guestName ?? raw["Guest Name"] ?? raw.name ?? ""
+        ).trim();
+
+        const pujan = toNonNegInt(
+          raw.pujan_count ?? raw.pujan ?? raw["Pujan Count"] ?? raw["Pujan"]
+        );
+        const wedding = toNonNegInt(
+          raw.wedding_count ?? raw.wedding ?? raw["Wedding Count"] ?? raw["Wedding"]
+        );
+        const reception = toNonNegInt(
+          raw.reception_count ?? raw.reception ?? raw["Reception Count"] ?? raw["Reception"]
+        );
+
+        const rawMax = raw.max_guests ?? raw.maxGuests ?? raw["Max Guests"];
+        const maxGuests =
+          rawMax !== undefined && rawMax !== null && rawMax !== ""
+            ? toNonNegInt(rawMax)
+            : Math.max(pujan, wedding, reception);
+
+        const note = String(
+          raw.note ?? raw.blessing_note ?? raw["Blessing Note"] ?? raw["Note"] ?? ""
+        ).trim();
+
+        const timestamp = String(
+          raw.timestamp ?? raw["Timestamp"] ?? raw.created_at ?? ""
+        ).trim();
+
+        const side = normalizeSide(raw.side ?? raw["Side"]);
+
+        if (!guestName && !timestamp && maxGuests === 0 && !note) {
+          return null;
+        }
+
+        return {
+          guest_name: guestName || "Unnamed Guest",
+          side,
+          pujan_count: pujan,
+          wedding_count: wedding,
+          reception_count: reception,
+          max_guests: maxGuests,
+          note,
+          timestamp,
+          timestampMs: Date.parse(timestamp) || 0,
+        };
+      }
+
+      function formatTimestamp(rawTimestamp) {
+        if (!rawTimestamp) return "—";
+        const parsed = new Date(rawTimestamp);
+        if (Number.isNaN(parsed.getTime())) {
+          return rawTimestamp;
+        }
+        return new Intl.DateTimeFormat("en-IN", {
+          day: "2-digit",
+          month: "short",
+          hour: "numeric",
+          minute: "2-digit",
+        }).format(parsed);
+      }
+
+      function formatUpdatedTime(dateObj) {
+        return new Intl.DateTimeFormat("en-IN", {
+          day: "2-digit",
+          month: "short",
+          hour: "numeric",
+          minute: "2-digit",
+          second: "2-digit",
+        }).format(dateObj);
+      }
+
+      function computeMetrics(rows) {
+        let totalSubmissions = rows.length;
+        let attendingSubmissions = 0;
+        let peakHeadcount = 0;
+        let brideGuests = 0;
+        let groomGuests = 0;
+        let brideSubmissions = 0;
+        let groomSubmissions = 0;
+
+        const byEvent = {
+          pujan: { bride: 0, groom: 0, total: 0 },
+          wedding: { bride: 0, groom: 0, total: 0 },
+          reception: { bride: 0, groom: 0, total: 0 },
+        };
+
+        rows.forEach((row) => {
+          if (row.max_guests > 0) attendingSubmissions += 1;
+          peakHeadcount += row.max_guests;
+
+          const isBride = row.side === "Bride Side";
+          const isGroom = row.side === "Groom Side";
+
+          if (isBride) {
+            brideGuests += row.max_guests;
+            brideSubmissions += 1;
+            byEvent.pujan.bride += row.pujan_count;
+            byEvent.wedding.bride += row.wedding_count;
+            byEvent.reception.bride += row.reception_count;
+          } else if (isGroom) {
+            groomGuests += row.max_guests;
+            groomSubmissions += 1;
+            byEvent.pujan.groom += row.pujan_count;
+            byEvent.wedding.groom += row.wedding_count;
+            byEvent.reception.groom += row.reception_count;
+          }
+
+          byEvent.pujan.total += row.pujan_count;
+          byEvent.wedding.total += row.wedding_count;
+          byEvent.reception.total += row.reception_count;
+        });
+
+        const sideTotal = brideGuests + groomGuests;
+        const bridePct = sideTotal > 0 ? Math.round((brideGuests / sideTotal) * 100) : 0;
+        const groomPct = sideTotal > 0 ? Math.round((groomGuests / sideTotal) * 100) : 0;
+
+        return {
+          totalSubmissions,
+          attendingSubmissions,
+          peakHeadcount,
+          brideGuests,
+          groomGuests,
+          brideSubmissions,
+          groomSubmissions,
+          bridePct,
+          groomPct,
+          byEvent,
+        };
+      }
+
+      function renderKPIs(metrics) {
+        els.kpiSubmissions.textContent = metrics.totalSubmissions.toLocaleString("en-IN");
+        if (metrics.totalSubmissions === 0) {
+          els.kpiSubmissionsSub.textContent = "Waiting for first RSVP";
+        } else {
+          const regrets = metrics.totalSubmissions - metrics.attendingSubmissions;
+          els.kpiSubmissionsSub.textContent =
+            regrets > 0
+              ? `${metrics.attendingSubmissions} attending · ${regrets} regrets`
+              : `${metrics.attendingSubmissions} attending responses`;
+        }
+
+        els.kpiPeak.textContent = metrics.peakHeadcount.toLocaleString("en-IN");
+        els.kpiPeakSub.textContent =
+          metrics.totalSubmissions > 0
+            ? `Pujan ${metrics.byEvent.pujan.total} · Wedding ${metrics.byEvent.wedding.total} · Reception ${metrics.byEvent.reception.total}`
+            : "Sum of max guests per RSVP";
+
+        els.kpiBrideCount.textContent = metrics.brideGuests.toLocaleString("en-IN");
+        els.kpiBridePct.textContent = `${metrics.bridePct}%`;
+        els.kpiBrideSub.textContent = `${metrics.brideSubmissions} ${
+          metrics.brideSubmissions === 1 ? "submission" : "submissions"
+        }`;
+
+        els.kpiGroomCount.textContent = metrics.groomGuests.toLocaleString("en-IN");
+        els.kpiGroomPct.textContent = `${metrics.groomPct}%`;
+        els.kpiGroomSub.textContent = `${metrics.groomSubmissions} ${
+          metrics.groomSubmissions === 1 ? "submission" : "submissions"
+        }`;
+
+        els.eventTotalsMeta.textContent = `Pujan ${metrics.byEvent.pujan.total} · Wedding ${metrics.byEvent.wedding.total} · Reception ${metrics.byEvent.reception.total}`;
+      }
+
+      function renderCharts(metrics) {
+        if (typeof window.Chart === "undefined") return;
+
+        const hasData = metrics.peakHeadcount > 0;
+        els.barEmpty.hidden = hasData;
+        els.doughnutEmpty.hidden = hasData;
+        els.doughnutCenter.hidden = !hasData;
+        els.doughnutTotal.textContent = metrics.peakHeadcount.toLocaleString("en-IN");
+
+        const barDataBride = [
+          metrics.byEvent.pujan.bride,
+          metrics.byEvent.wedding.bride,
+          metrics.byEvent.reception.bride,
+        ];
+        const barDataGroom = [
+          metrics.byEvent.pujan.groom,
+          metrics.byEvent.wedding.groom,
+          metrics.byEvent.reception.groom,
+        ];
+
+        const barCtx = document.getElementById("eventSideChart").getContext("2d");
+        if (state.barChart) {
+          state.barChart.data.datasets[0].data = barDataBride;
+          state.barChart.data.datasets[1].data = barDataGroom;
+          state.barChart.update();
+        } else {
+          state.barChart = new Chart(barCtx, {
+            type: "bar",
+            data: {
+              labels: ["Pujan", "Wedding", "Reception"],
+              datasets: [
+                {
+                  label: "Bride Side",
+                  data: barDataBride,
+                  backgroundColor: COLORS.terracotta,
+                  borderRadius: { topLeft: 0, topRight: 0, bottomLeft: 4, bottomRight: 4 },
+                  maxBarThickness: 56,
+                },
+                {
+                  label: "Groom Side",
+                  data: barDataGroom,
+                  backgroundColor: COLORS.konkanGreen,
+                  borderRadius: { topLeft: 6, topRight: 6, bottomLeft: 0, bottomRight: 0 },
+                  maxBarThickness: 56,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              interaction: {
+                mode: "index",
+                intersect: false,
+              },
+              plugins: {
+                legend: {
+                  position: "bottom",
+                  labels: {
+                    usePointStyle: true,
+                    pointStyle: "circle",
+                    padding: 18,
+                    color: COLORS.inkSecondary,
+                    font: {
+                      family: "'Plus Jakarta Sans', sans-serif",
+                      size: 12,
+                      weight: "500",
+                    },
+                  },
+                },
+                tooltip: {
+                  backgroundColor: COLORS.inkPrimary,
+                  titleColor: COLORS.ivory,
+                  bodyColor: COLORS.ivory,
+                  padding: 12,
+                  cornerRadius: 8,
+                  callbacks: {
+                    footer(items) {
+                      const total = items.reduce((sum, item) => sum + (item.parsed.y || 0), 0);
+                      return `Event Total: ${total} guests`;
+                    },
+                  },
+                },
+              },
+              scales: {
+                x: {
+                  stacked: true,
+                  grid: { display: false },
+                  ticks: {
+                    color: COLORS.inkPrimary,
+                    font: {
+                      family: "'Plus Jakarta Sans', sans-serif",
+                      size: 12,
+                      weight: "600",
+                    },
+                  },
+                  border: { color: COLORS.goldGrid },
+                },
+                y: {
+                  stacked: true,
+                  beginAtZero: true,
+                  ticks: {
+                    precision: 0,
+                    color: COLORS.inkSecondary,
+                    font: {
+                      family: "'Plus Jakarta Sans', sans-serif",
+                      size: 11,
+                    },
+                  },
+                  grid: { color: COLORS.goldGrid },
+                  border: { display: false },
+                },
+              },
+            },
+          });
+        }
+
+        const splitData = [metrics.brideGuests, metrics.groomGuests];
+        const doughnutCtx = document.getElementById("sideSplitChart").getContext("2d");
+
+        if (state.doughnutChart) {
+          state.doughnutChart.data.datasets[0].data = splitData;
+          state.doughnutChart.update();
+        } else {
+          state.doughnutChart = new Chart(doughnutCtx, {
+            type: "doughnut",
+            data: {
+              labels: ["Bride Side", "Groom Side"],
+              datasets: [
+                {
+                  data: splitData,
+                  backgroundColor: [COLORS.terracotta, COLORS.konkanGreen],
+                  borderColor: COLORS.ivory,
+                  borderWidth: 3,
+                  hoverOffset: 6,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: "68%",
+              plugins: {
+                legend: { display: false },
+                tooltip: {
+                  backgroundColor: COLORS.inkPrimary,
+                  titleColor: COLORS.ivory,
+                  bodyColor: COLORS.ivory,
+                  padding: 12,
+                  cornerRadius: 8,
+                  callbacks: {
+                    label(ctx) {
+                      const val = ctx.parsed || 0;
+                      const sum = ctx.dataset.data.reduce((a, b) => a + b, 0);
+                      const pct = sum > 0 ? Math.round((val / sum) * 100) : 0;
+                      return ` ${ctx.label}: ${val} guests (${pct}%)`;
+                    },
+                  },
+                },
+              },
+            },
+          });
+        }
+      }
+
+      function updateFilterPillCounts() {
+        const counts = {
+          all: state.rows.length,
+          bride: state.rows.filter((r) => r.side === "Bride Side").length,
+          groom: state.rows.filter((r) => r.side === "Groom Side").length,
+          pujan: state.rows.filter((r) => r.pujan_count > 0).length,
+          wedding: state.rows.filter((r) => r.wedding_count > 0).length,
+          reception: state.rows.filter((r) => r.reception_count > 0).length,
+        };
+
+        Object.entries(counts).forEach(([key, count]) => {
+          const el = document.querySelector(`[data-pill-count="${key}"]`);
+          if (el) el.textContent = `(${count})`;
+        });
+      }
+
+      function applyFilters() {
+        const query = state.searchQuery.trim().toLowerCase();
+
+        state.filteredRows = state.rows.filter((row) => {
+          if (query && !row.guest_name.toLowerCase().includes(query)) {
+            return false;
+          }
+
+          switch (state.activeFilter) {
+            case "bride":
+              return row.side === "Bride Side";
+            case "groom":
+              return row.side === "Groom Side";
+            case "pujan":
+              return row.pujan_count > 0;
+            case "wedding":
+              return row.wedding_count > 0;
+            case "reception":
+              return row.reception_count > 0;
+            default:
+              return true;
+          }
+        });
+
+        renderTable();
+      }
+
+      function createCountCell(count) {
+        const td = document.createElement("td");
+        td.className = "is-num";
+        if (count > 0) {
+          const chip = document.createElement("span");
+          chip.className = "count-chip";
+          chip.textContent = String(count);
+          td.appendChild(chip);
+        } else {
+          const zero = document.createElement("span");
+          zero.className = "count-zero";
+          zero.textContent = "—";
+          td.appendChild(zero);
+        }
+        return td;
+      }
+
+      function renderTable() {
+        els.loadingState.hidden = true;
+
+        const total = state.rows.length;
+        const shown = state.filteredRows.length;
+
+        els.exportBtn.disabled = shown === 0;
+        els.tableCount.textContent =
+          total === 0
+            ? "Showing 0 guests"
+            : shown === total
+            ? `Showing all ${total} ${total === 1 ? "guest" : "guests"}`
+            : `Showing ${shown} of ${total} guests`;
+
+        if (total === 0) {
+          els.emptyState.hidden = false;
+          els.noMatchState.hidden = true;
+          els.tableWrap.hidden = true;
+          els.tbody.innerHTML = "";
+          return;
+        }
+
+        if (shown === 0) {
+          els.emptyState.hidden = true;
+          els.noMatchState.hidden = false;
+          els.tableWrap.hidden = true;
+          els.tbody.innerHTML = "";
+          return;
+        }
+
+        els.emptyState.hidden = true;
+        els.noMatchState.hidden = true;
+        els.tableWrap.hidden = false;
+
+        const fragment = document.createDocumentFragment();
+
+        state.filteredRows.forEach((row) => {
+          const tr = document.createElement("tr");
+
+          // Guest Name
+          const nameTd = document.createElement("td");
+          nameTd.className = "guest-name";
+          nameTd.textContent = row.guest_name;
+          tr.appendChild(nameTd);
+
+          // Side Badge
+          const sideTd = document.createElement("td");
+          const badge = document.createElement("span");
+          badge.className =
+            row.side === "Bride Side"
+              ? "side-badge side-badge--bride"
+              : row.side === "Groom Side"
+              ? "side-badge side-badge--groom"
+              : "side-badge side-badge--other";
+          badge.textContent = row.side;
+          sideTd.appendChild(badge);
+          tr.appendChild(sideTd);
+
+          // Pujan, Wedding, Reception
+          tr.appendChild(createCountCell(row.pujan_count));
+          tr.appendChild(createCountCell(row.wedding_count));
+          tr.appendChild(createCountCell(row.reception_count));
+
+          // Max Guests
+          const maxTd = document.createElement("td");
+          maxTd.className = "is-num";
+          const maxSpan = document.createElement("span");
+          maxSpan.className = "max-guests-val";
+          maxSpan.textContent = String(row.max_guests);
+          maxTd.appendChild(maxSpan);
+          tr.appendChild(maxTd);
+
+          // Blessing Note
+          const noteTd = document.createElement("td");
+          noteTd.className = row.note ? "note-cell note-cell--quote" : "note-cell";
+          noteTd.textContent = row.note || "—";
+          tr.appendChild(noteTd);
+
+          // Timestamp
+          const timeTd = document.createElement("td");
+          timeTd.className = "time-cell";
+          timeTd.textContent = formatTimestamp(row.timestamp);
+          if (row.timestamp) timeTd.title = row.timestamp;
+          tr.appendChild(timeTd);
+
+          fragment.appendChild(tr);
+        });
+
+        els.tbody.innerHTML = "";
+        els.tbody.appendChild(fragment);
+      }
+
+      function csvEscape(val) {
+        const str = String(val ?? "");
+        if (/[",\r\n]/.test(str)) {
+          return `"${str.replace(/"/g, '""')}"`;
+        }
+        return str;
+      }
+
+      function exportFilteredCSV() {
+        if (state.filteredRows.length === 0) return;
+
+        const headers = [
+          "Guest Name",
+          "Side",
+          "Pujan",
+          "Wedding",
+          "Reception",
+          "Max Guests",
+          "Blessing Note",
+          "Timestamp",
+        ];
+
+        const lines = [headers.map(csvEscape).join(",")];
+
+        state.filteredRows.forEach((row) => {
+          lines.push(
+            [
+              row.guest_name,
+              row.side,
+              row.pujan_count,
+              row.wedding_count,
+              row.reception_count,
+              row.max_guests,
+              row.note,
+              row.timestamp,
+            ]
+              .map(csvEscape)
+              .join(",")
+          );
+        });
+
+        // Prepend UTF-8 BOM for clean Unicode support in spreadsheet apps
+        const blob = new Blob(["\uFEFF" + lines.join("\r\n")], {
+          type: "text/csv;charset=utf-8;",
+        });
+        const url = URL.createObjectURL(blob);
+        const dateStamp = new Date().toISOString().slice(0, 10);
+        const filterTag = state.activeFilter === "all" ? "all" : state.activeFilter;
+
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `meera-aarav-guests-${filterTag}-${dateStamp}.csv`;
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function setLoadingUI(loading) {
+        state.isLoading = loading;
+        els.refreshBtn.disabled = loading;
+        els.refreshIcon.classList.toggle("is-spinning", loading);
+        els.refreshLabel.textContent = loading ? "Refreshing…" : "Refresh Live Data";
+      }
+
+      async function fetchLiveData() {
+        if (state.isLoading) return;
+        setLoadingUI(true);
+        els.errorBanner.hidden = true;
+
+        if (state.rows.length === 0) {
+          els.loadingState.hidden = false;
+          els.emptyState.hidden = true;
+          els.noMatchState.hidden = true;
+          els.tableWrap.hidden = true;
+        }
+
+        try {
+          const response = await fetch(GOOGLE_SCRIPT_URL, {
+            method: "GET",
+            cache: "no-store",
+          });
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+          const rawRows = Array.isArray(data)
+            ? data
+            : Array.isArray(data?.rows)
+            ? data.rows
+            : Array.isArray(data?.data)
+            ? data.data
+            : [];
+
+          state.rows = rawRows
+            .map(normalizeRow)
+            .filter(Boolean)
+            .sort((a, b) => b.timestampMs - a.timestampMs);
+
+          const metrics = computeMetrics(state.rows);
+          renderKPIs(metrics);
+          renderCharts(metrics);
+          updateFilterPillCounts();
+          applyFilters();
+
+          els.lastUpdated.textContent = `Last updated: ${formatUpdatedTime(new Date())}`;
+        } catch (_err) {
+          els.loadingState.hidden = true;
+          els.errorText.textContent =
+            "Could not reach the live RSVP sheet. Please check your connection and try refreshing.";
+          els.errorBanner.hidden = false;
+
+          if (state.rows.length === 0) {
+            const emptyMetrics = computeMetrics([]);
+            renderKPIs(emptyMetrics);
+            renderCharts(emptyMetrics);
+            updateFilterPillCounts();
+            els.emptyState.hidden = false;
+          }
+        } finally {
+          setLoadingUI(false);
+        }
+      }
+
+      function bindEvents() {
+        els.refreshBtn.addEventListener("click", fetchLiveData);
+        els.retryBtn.addEventListener("click", fetchLiveData);
+        els.exportBtn.addEventListener("click", exportFilteredCSV);
+
+        els.searchInput.addEventListener("input", () => {
+          state.searchQuery = els.searchInput.value;
+          els.searchClear.hidden = state.searchQuery.length === 0;
+          applyFilters();
+        });
+
+        els.searchClear.addEventListener("click", () => {
+          state.searchQuery = "";
+          els.searchInput.value = "";
+          els.searchClear.hidden = true;
+          applyFilters();
+          els.searchInput.focus();
+        });
+
+        els.filterPills.addEventListener("click", (event) => {
+          const btn = event.target.closest("[data-filter]");
+          if (!btn) return;
+          const nextFilter = btn.getAttribute("data-filter");
+          if (!nextFilter || nextFilter === state.activeFilter) return;
+
+          state.activeFilter = nextFilter;
+          els.filterPills.querySelectorAll("[data-filter]").forEach((pill) => {
+            pill.classList.toggle("is-active", pill === btn);
+          });
+          applyFilters();
+        });
+
+        els.clearFiltersBtn.addEventListener("click", () => {
+          state.searchQuery = "";
+          state.activeFilter = "all";
+          els.searchInput.value = "";
+          els.searchClear.hidden = true;
+          els.filterPills.querySelectorAll("[data-filter]").forEach((pill) => {
+            pill.classList.toggle("is-active", pill.getAttribute("data-filter") === "all");
+          });
+          applyFilters();
+        });
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        cacheElements();
+        bindEvents();
+        fetchLiveData();
+      });
+    })();
+  </script>
+</body>
+</html>
