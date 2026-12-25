@@ -11,9 +11,9 @@ Place your final media and static PDF invitation cards in this folder using the 
 | `sample-2.jpg` | Image (JPEG/WebP) | Moments photo gallery (slot 2) | Recommended: `4:5` portrait (`900x1125`). Replace with real couple/venue photo. |
 | `sample-3.jpg` | Image (JPEG/WebP) | Moments photo gallery (slot 3) | Recommended: `4:5` portrait (`900x1125`). Replace with real couple/venue photo. |
 | `music.mp3` | Audio (MP3) | Optional floating music toggle | Recommended: soft instrumental track (`< 2 MB`, 128 kbps). If omitted, the floating music toggle hides itself gracefully without errors. |
-| `card-pujan-wedding.pdf` | PDF | `/pujan-wedding/` | Downloaded after RSVP on the Simant Pujan + Wedding page. |
+| `card-simant-pujan-wedding.pdf` | PDF | `/simant-pujan-wedding/` | Downloaded after RSVP on the Simant Pujan + Wedding page. |
 | `card-wedding.pdf` | PDF | `/wedding/` | Downloaded after RSVP on the Wedding-only page. |
-| `card-pujan-wedding-reception.pdf` | PDF | `/pujan-wedding-reception/` | Downloaded after RSVP on the Simant Pujan + Wedding + Reception page. |
+| `card-simant-pujan-wedding-reception.pdf` | PDF | `/simant-pujan-wedding-reception/` | Downloaded after RSVP on the Simant Pujan + Wedding + Reception page. |
 | `card-reception.pdf` | PDF | `/reception/` | Downloaded after RSVP on the Reception-only page. |
 
 ## Deployment Tips (Cloudflare Pages)

@@ -23,21 +23,21 @@
    * Mapping between page_variant and its static invitation PDF card.
    */
   const CARD_MAP = {
-    "pujan-wedding": {
-      url: "../assets/card-pujan-wedding.pdf",
-      filename: "Aditya-Sharvari-Pujan-Wedding-Invitation.pdf",
+    "simant-pujan-wedding": {
+      url: "../assets/card-simant-pujan-wedding.pdf",
+      filename: "card-simant-pujan-wedding.pdf",
     },
     wedding: {
       url: "../assets/card-wedding.pdf",
-      filename: "Aditya-Sharvari-Wedding-Invitation.pdf",
+      filename: "card-wedding.pdf",
     },
-    "pujan-wedding-reception": {
-      url: "../assets/card-pujan-wedding-reception.pdf",
-      filename: "Aditya-Sharvari-Pujan-Wedding-Reception-Invitation.pdf",
+    "simant-pujan-wedding-reception": {
+      url: "../assets/card-simant-pujan-wedding-reception.pdf",
+      filename: "card-simant-pujan-wedding-reception.pdf",
     },
     reception: {
       url: "../assets/card-reception.pdf",
-      filename: "Aditya-Sharvari-Reception-Invitation.pdf",
+      filename: "card-reception.pdf",
     },
   };
 
@@ -531,7 +531,7 @@
 
         const cardInfo = CARD_MAP[payload.page_variant] || {
           url: form.getAttribute("data-card-pdf") || "../assets/card-wedding.pdf",
-          filename: "Aditya-Sharvari-Invitation.pdf",
+          filename: "card-wedding.pdf",
         };
 
         // Configure manual fallback button for iOS / WhatsApp browsers
