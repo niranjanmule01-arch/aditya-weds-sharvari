@@ -1,10 +1,11 @@
 /* ==========================================================================
    Konkan Coastal Wedding Invitation — Shared Client Script
    Handles:
-     1. Subtle Ken Burns zoom on /assets/hero.jpg (with graceful missing-file fallback)
-     2. Optional floating music toggle for /assets/music.mp3
-     3. Per-event RSVP form submission to GOOGLE_SCRIPT_URL
-     4. Automatic matching static PDF download + manual fallback confirmation view
+     1. Subtle Ken Burns zoom on ../assets/hero.jpg (with graceful missing-file fallback)
+     2. Lightweight Konkan falling flower petal animation on the hero canvas
+     3. Optional floating music toggle for ../assets/music.mp3
+     4. Per-event RSVP form submission to GOOGLE_SCRIPT_URL
+     5. Automatic matching static PDF download + manual fallback confirmation view
    ========================================================================== */
 
 (() => {
@@ -16,27 +17,27 @@
    * confirmation view and PDF card download will still function smoothly.
    */
   const GOOGLE_SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbyp-O8qBKZmSqsWdBc_p7kBF_HG7B2hTekcv07x7aGT3C6FTxZ3r-6eCqdAddMmBZwqa/exec";
+    "https://script.google.com/macros/s/AKfycbyp-O8qBKZmSqsWdBc_p7kBF_HG7B2hTekcv07x7aGT3C6FTxZ3r-6eCqdAdDmBZwqa/exec";
 
   /**
    * Mapping between page_variant and its static invitation PDF card.
    */
   const CARD_MAP = {
-    wedding: {
-      url: "/assets/card-wedding.pdf",
-      filename: "Meera-Aarav-Wedding-Invitation.pdf",
-    },
     "pujan-wedding": {
-      url: "/assets/card-pujan-wedding.pdf",
-      filename: "Meera-Aarav-Pujan-Wedding-Invitation.pdf",
+      url: "../assets/card-pujan-wedding.pdf",
+      filename: "Aditya-Sharvari-Pujan-Wedding-Invitation.pdf",
     },
-    "wedding-reception": {
-      url: "/assets/card-wedding-reception.pdf",
-      filename: "Meera-Aarav-Wedding-Reception-Invitation.pdf",
+    wedding: {
+      url: "../assets/card-wedding.pdf",
+      filename: "Aditya-Sharvari-Wedding-Invitation.pdf",
+    },
+    "pujan-wedding-reception": {
+      url: "../assets/card-pujan-wedding-reception.pdf",
+      filename: "Aditya-Sharvari-Pujan-Wedding-Reception-Invitation.pdf",
     },
     reception: {
-      url: "/assets/card-reception.pdf",
-      filename: "Meera-Aarav-Reception-Invitation.pdf",
+      url: "../assets/card-reception.pdf",
+      filename: "Aditya-Sharvari-Reception-Invitation.pdf",
     },
   };
 
@@ -65,6 +66,126 @@
         handleMissingHero();
       }
     }
+  }
+
+  /* ------------------------------------------------------------------------
+     1b. Gentle Falling Konkan Flower Petals (Hero Canvas)
+     ------------------------------------------------------------------------ */
+  function initHeroPetals() {
+    const canvas = document.querySelector("[data-petal-canvas]");
+    if (!canvas || typeof canvas.getContext !== "function") return;
+
+    const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduceMotionQuery.matches) return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const palette = [
+      "rgba(250, 247, 242, 0.48)", // Warm ivory
+      "rgba(232, 187, 108, 0.44)", // Soft marigold
+      "rgba(200, 169, 106, 0.40)", // Muted gold
+      "rgba(182, 98, 76, 0.36)",   // Soft terracotta
+    ];
+
+    const PETAL_COUNT = 22;
+    let width = 0;
+    let height = 0;
+    let rafId = null;
+    let isRunning = true;
+
+    function resize() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = rect.width || window.innerWidth;
+      height = rect.height || window.innerHeight;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createPetal(initialSpread) {
+      const size = 5.5 + Math.random() * 6.5;
+      return {
+        x: Math.random() * (width || window.innerWidth),
+        y: initialSpread
+          ? -Math.random() * (height || window.innerHeight) * 0.9
+          : -size * 2 - Math.random() * 60,
+        size,
+        speedY: 0.38 + Math.random() * 0.55,
+        swayAmp: 0.35 + Math.random() * 0.65,
+        swayFreq: 0.006 + Math.random() * 0.008,
+        phase: Math.random() * Math.PI * 2,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.016,
+        color: palette[Math.floor(Math.random() * palette.length)],
+      };
+    }
+
+    resize();
+    const petals = Array.from({ length: PETAL_COUNT }, () => createPetal(true));
+
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.angle);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.moveTo(0, -p.size);
+      ctx.bezierCurveTo(
+        p.size * 0.72,
+        -p.size * 0.45,
+        p.size * 0.62,
+        p.size * 0.65,
+        0,
+        p.size * 0.95
+      );
+      ctx.bezierCurveTo(
+        -p.size * 0.62,
+        p.size * 0.65,
+        -p.size * 0.72,
+        -p.size * 0.45,
+        0,
+        -p.size
+      );
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function tick() {
+      if (!isRunning) return;
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < petals.length; i += 1) {
+        const p = petals[i];
+        p.y += p.speedY;
+        p.phase += p.swayFreq;
+        p.x += Math.sin(p.phase) * p.swayAmp;
+        p.angle += p.spin;
+
+        if (p.y > height + p.size * 2) {
+          petals[i] = createPetal(false);
+        } else {
+          drawPetal(p);
+        }
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    window.addEventListener("resize", resize, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        isRunning = false;
+        if (rafId) window.cancelAnimationFrame(rafId);
+      } else if (!reduceMotionQuery.matches) {
+        isRunning = true;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    });
+
+    rafId = window.requestAnimationFrame(tick);
   }
 
   /* ------------------------------------------------------------------------
@@ -409,8 +530,8 @@
         await submitToGoogleScript(payload);
 
         const cardInfo = CARD_MAP[payload.page_variant] || {
-          url: form.getAttribute("data-card-pdf") || "/assets/card-wedding.pdf",
-          filename: "Meera-Aarav-Invitation.pdf",
+          url: form.getAttribute("data-card-pdf") || "../assets/card-wedding.pdf",
+          filename: "Aditya-Sharvari-Invitation.pdf",
         };
 
         // Configure manual fallback button for iOS / WhatsApp browsers
@@ -467,6 +588,7 @@
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
     initHeroMedia();
+    initHeroPetals();
     initMusicToggle();
     initRsvpForm();
   });
