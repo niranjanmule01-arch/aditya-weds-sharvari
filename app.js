@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Konkan Coastal Wedding Invitation — Shared Client Script
+   Wedding Invitation — Shared Client Script
    Handles:
-     1. Subtle Ken Burns zoom on ../assets/hero.jpg (with graceful missing-file fallback)
-     2. Lightweight Konkan falling flower petal animation on the hero canvas
-     3. Optional floating music toggle for ../assets/music.mp3
-     4. Per-event RSVP form submission to GOOGLE_SCRIPT_URL
-     5. Automatic matching static PDF download + manual fallback confirmation view
+     1. Minimalist Passcode Gate (central INVITE_PASSWORD + sessionStorage)
+     2. Subtle Ken Burns zoom on ../assets/hero.jpg (with graceful fallback)
+     3. Lightweight falling flower petal animation on the hero canvas
+     4. Optional floating music toggle for ../assets/music.mp3 (unlock/first tap)
+     5. Per-event RSVP form submission to GOOGLE_SCRIPT_URL
+     6. Automatic matching static PDF download + manual fallback confirmation view
    ========================================================================== */
 
 (() => {
@@ -13,11 +14,17 @@
 
   /**
    * Configure your deployed Google Apps Script Web App URL here.
-   * Leave as empty string or placeholder during local testing; the RSVP
-   * confirmation view and PDF card download will still function smoothly.
    */
   const GOOGLE_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbyp-O8qBKZmSqsWdBc_p7kBF_HG7B2hTekcv07x7aGT3C6FTxZ3r-6eCqdAdDmBZwqa/exec";
+
+  /**
+   * Central invitation passcode shared across all 4 invite pages.
+   * Update this single constant anytime (e.g., to lock the site as a private
+   * keepsake after the wedding). Matching is case-insensitive and trims spaces.
+   */
+  const INVITE_PASSWORD = "AS2027";
+  const PASSCODE_STORAGE_KEY = "aditya_sharvari_invite_passcode";
 
   /**
    * Mapping between page_variant and its static invitation PDF card.
@@ -40,6 +47,84 @@
       filename: "card-reception.pdf",
     },
   };
+
+  /* ------------------------------------------------------------------------
+     0. Minimalist Passcode Gate (All 4 Invite Pages)
+     ------------------------------------------------------------------------ */
+  function initPasscodeGate(onUnlock) {
+    const gate = document.querySelector("[data-passcode-gate]");
+    if (!gate) return { wasAlreadyUnlocked: true };
+
+    const form = gate.querySelector("[data-passcode-form]");
+    const input = gate.querySelector("[data-passcode-input]");
+    const errorEl = gate.querySelector("[data-passcode-error]");
+
+    const unlockGate = (immediate) => {
+      document.body.classList.remove("is-locked");
+      if (immediate) {
+        gate.hidden = true;
+        return;
+      }
+      gate.classList.add("is-unlocking");
+      window.setTimeout(() => {
+        gate.hidden = true;
+      }, 380);
+    };
+
+    let stored = "";
+    try {
+      stored = window.sessionStorage.getItem(PASSCODE_STORAGE_KEY) || "";
+    } catch (_err) {
+      stored = "";
+    }
+
+    if (stored.toUpperCase() === INVITE_PASSWORD.toUpperCase()) {
+      unlockGate(true);
+      return { wasAlreadyUnlocked: true };
+    }
+
+    document.body.classList.add("is-locked");
+    gate.hidden = false;
+
+    if (form && input) {
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const entered = (input.value || "").trim();
+
+        if (entered.toUpperCase() === INVITE_PASSWORD.toUpperCase()) {
+          if (errorEl) {
+            errorEl.textContent = "";
+            errorEl.hidden = true;
+          }
+          try {
+            window.sessionStorage.setItem(PASSCODE_STORAGE_KEY, INVITE_PASSWORD);
+          } catch (_err) {
+            // Ignore storage errors in restricted private browsing modes
+          }
+          unlockGate(false);
+          if (typeof onUnlock === "function") {
+            onUnlock();
+          }
+          return;
+        }
+
+        if (errorEl) {
+          errorEl.textContent = "Incorrect passcode. Please try again.";
+          errorEl.hidden = false;
+        }
+        input.focus();
+        input.select();
+      });
+
+      input.addEventListener("input", () => {
+        if (errorEl && !errorEl.hidden) {
+          errorEl.hidden = true;
+        }
+      });
+    }
+
+    return { wasAlreadyUnlocked: false };
+  }
 
   /* ------------------------------------------------------------------------
      1. Hero Live Image & Subtle Ken Burns Zoom
@@ -194,16 +279,19 @@
   function initMusicToggle() {
     const toggleBtn = document.querySelector("[data-music-toggle]");
     const audioEl = document.querySelector("[data-bg-music]");
-    if (!toggleBtn || !audioEl) return;
+    if (!toggleBtn || !audioEl) return { tryAutoStart: () => {} };
 
     const iconMuted = toggleBtn.querySelector("[data-music-icon='muted']");
     const iconPlaying = toggleBtn.querySelector("[data-music-icon='playing']");
 
     let isPlaying = false;
     let isUnavailable = false;
+    let isReady = false;
+    let userToggledManually = false;
 
     const setUnavailable = () => {
       isUnavailable = true;
+      isReady = false;
       isPlaying = false;
       toggleBtn.setAttribute("hidden", "");
     };
@@ -217,6 +305,17 @@
       );
       if (iconMuted) iconMuted.hidden = isPlaying;
       if (iconPlaying) iconPlaying.hidden = !isPlaying;
+    };
+
+    const tryAutoStart = async () => {
+      if (isUnavailable || !isReady || isPlaying || userToggledManually) return;
+      try {
+        await audioEl.play();
+      } catch (_err) {
+        if (audioEl.error || audioEl.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) {
+          setUnavailable();
+        }
+      }
     };
 
     audioEl.addEventListener("error", setUnavailable);
@@ -250,6 +349,7 @@
           if (!isAudio) {
             setUnavailable();
           } else {
+            isReady = true;
             toggleBtn.removeAttribute("hidden");
           }
         })
@@ -257,11 +357,13 @@
           setUnavailable();
         });
     } else {
+      isReady = true;
       toggleBtn.removeAttribute("hidden");
     }
 
     toggleBtn.addEventListener("click", async () => {
       if (isUnavailable) return;
+      userToggledManually = true;
 
       if (isPlaying) {
         audioEl.pause();
@@ -279,6 +381,7 @@
     });
 
     updateButtonUI();
+    return { tryAutoStart };
   }
 
   /* ------------------------------------------------------------------------
@@ -548,7 +651,7 @@
 
         if (confirmMessageEl) {
           confirmMessageEl.textContent = attendingAny
-            ? "Your response has been recorded. We look forward to celebrating with you by the Konkan coast."
+            ? "Your response has been recorded. We look forward to celebrating with you!"
             : "Your response and warm wishes have been recorded. You will be missed at the celebrations.";
         }
 
@@ -587,9 +690,22 @@
      Bootstrap
      ------------------------------------------------------------------------ */
   document.addEventListener("DOMContentLoaded", () => {
+    const music = initMusicToggle();
+    const gateStatus = initPasscodeGate(() => {
+      music.tryAutoStart();
+    });
+
+    // If unlocked from sessionStorage already, start music cleanly on first tap
+    if (gateStatus.wasAlreadyUnlocked) {
+      const startOnFirstTap = () => {
+        music.tryAutoStart();
+      };
+      window.addEventListener("pointerdown", startOnFirstTap, { once: true, passive: true });
+      window.addEventListener("keydown", startOnFirstTap, { once: true });
+    }
+
     initHeroMedia();
     initHeroPetals();
-    initMusicToggle();
     initRsvpForm();
   });
 })();

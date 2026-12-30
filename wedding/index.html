@@ -5,26 +5,58 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#FAF7F2">
   <title>Aditya &amp; Sharvari — Wedding Invitation</title>
-  <meta name="description" content="Join us at Amraban Resort on Sunday, 21 February 2027 (Muhurat 12:23 PM) to celebrate the Wedding of Aditya Risbud &amp; Sharvari Ketkar.">
+  <meta name="description" content="Join us on Sunday, 21 February 2027 (Muhurat 12:23 PM) to celebrate the Lagna Samarambha of Aditya &amp; Sharvari at Amraban Resort.">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Aditya &amp; Sharvari — Wedding Invitation">
-  <meta property="og:description" content="Celebrate the Wedding Ceremony of Aditya &amp; Sharvari on Sunday, 21 February 2027 (Muhurat 12:23 PM) at Amraban Resort.">
+  <meta property="og:description" content="Celebrate the Lagna Samarambha of Aditya &amp; Sharvari on Sunday, 21 February 2027 (Muhurat 12:23 PM) at Amraban Resort.">
   <meta property="og:image" content="/assets/hero.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Noto+Sans+Devanagari:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+<body class="is-locked">
+  <!-- Minimalist Passcode Gate Overlay -->
+  <div class="passcode-gate" data-passcode-gate role="dialog" aria-modal="true" aria-labelledby="passcode-heading">
+    <div class="passcode-gate__frame" aria-hidden="true"></div>
+    <div class="passcode-card">
+      <p class="passcode-card__invocation">|| श्री गणेशाय नमः ||</p>
+      <h2 id="passcode-heading" class="passcode-card__title">Aditya <span>&amp;</span> Sharvari</h2>
+      <p class="passcode-card__sub">Please enter the invitation passcode to continue.</p>
+
+      <div class="ornament" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M12 3C13.8 7.5 16.5 10.2 21 12C16.5 13.8 13.8 16.5 12 21C10.2 16.5 7.5 13.8 3 12C7.5 10.2 10.2 7.5 12 3Z" />
+        </svg>
+      </div>
+
+      <form class="passcode-form" data-passcode-form novalidate>
+        <label class="sr-only" for="invite-passcode">Invitation Passcode</label>
+        <input
+          class="passcode-form__input"
+          id="invite-passcode"
+          type="password"
+          placeholder="Enter passcode"
+          autocomplete="off"
+          data-passcode-input
+          required
+        >
+        <div class="passcode-form__error" data-passcode-error role="alert" hidden></div>
+        <button class="btn passcode-form__btn" type="submit">Unlock Invitation</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Page 1: Hero / Landing -->
   <header class="hero">
     <div class="hero__media" aria-hidden="true">
       <img
         class="hero__image"
         src="../assets/hero.jpg"
-        alt="Konkan coastal wedding celebration of Aditya and Sharvari"
+        alt="Wedding invitation backdrop for Aditya and Sharvari"
         data-hero-image
         fetchpriority="high"
       >
@@ -34,19 +66,17 @@
     <canvas class="hero__petals" data-petal-canvas aria-hidden="true"></canvas>
 
     <div class="hero__content">
-      <p class="hero__invocation">|| Shree Ganeshaya Namah ||</p>
+      <p class="hero__invocation">|| श्री गणेशाय नमः ||</p>
       <p class="hero__eyebrow">The Wedding Of</p>
       <h1 class="hero__title">Aditya <span class="hero__amp">&amp;</span> Sharvari</h1>
       <div class="hero__divider" aria-hidden="true"></div>
-      <p class="hero__meta">Sunday, 21 February 2027 · Muhurat 12:23 PM</p>
-      <p class="hero__location">Amraban Resort</p>
+      <p class="hero__meta">21 February 2027</p>
 
       <div class="hero__actions">
-        <a class="btn btn--outline-light" href="#events">Event Details</a>
         <a class="btn btn--primary" href="#rsvp">RSVP</a>
       </div>
 
-      <a class="hero__scroll" href="#invitation" aria-label="Scroll to invitation">
+      <a class="hero__scroll" href="#couple" aria-label="Scroll to couple photo">
         <span>Scroll</span>
         <span class="hero__scroll-line" aria-hidden="true"></span>
       </a>
@@ -54,6 +84,23 @@
   </header>
 
   <main>
+    <!-- Page 2: Couple Photo -->
+    <section id="couple" class="couple-section" aria-label="Aditya and Sharvari">
+      <div class="container">
+        <div class="couple-photo">
+          <div class="couple-photo__frame">
+            <img
+              class="couple-photo__img"
+              src="../assets/couple-photo.jpg"
+              alt="Aditya and Sharvari"
+              loading="eager"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3: Blessings / Invitation Text -->
     <section id="invitation" class="section note-section">
       <div class="container">
         <div class="note-card">
@@ -63,45 +110,40 @@
               <path d="M12 3C13.8 7.5 16.5 10.2 21 12C16.5 13.8 13.8 16.5 12 21C10.2 16.5 7.5 13.8 3 12C7.5 10.2 10.2 7.5 12 3Z" />
             </svg>
           </div>
-          <!-- Elders / Nimantrak slot ready for final Patrika names -->
-          <p class="note-card__elders">With the blessings of our beloved elders &amp; families</p>
           <p class="note-card__quote">
-            Together with their families, Aditya &amp; Sharvari warmly invite you to join us and bless their union at their Wedding Ceremony.
+            Our hearts are filled with happiness as we prepare to embark on this beautiful journey together.
           </p>
           <p class="note-card__body">
-            Your presence and heartfelt wishes will make this auspicious afternoon at Amraban Resort truly cherished.
+            With the blessings of our families and surrounded by our loved ones, we look forward to beginning this wonderful new chapter and would be delighted to have you share in our special moments.
           </p>
 
           <div class="families-grid">
             <div>
               <p class="family-block__label">Groom</p>
-              <p class="family-block__names">Aditya Risbud</p>
-              <p class="family-block__parents">Son of Dr. Arun Risbud &amp; Jayashree Risbud</p>
+              <p class="family-block__names">Aditya</p>
+              <p class="family-block__parents">(Son of Dr. Arun Risbud &amp; Jayashree Risbud)</p>
             </div>
             <div>
               <p class="family-block__label">Bride</p>
-              <p class="family-block__names">Sharvari Ketkar</p>
-              <p class="family-block__parents">Daughter of Mr. Sanjay Ketkar &amp; Sukhada Ketkar</p>
+              <p class="family-block__names">Sharvari</p>
+              <p class="family-block__parents">(Daughter of Adv. Sanjay Ketkar &amp; Sukhada Ketkar)</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Page 4: The Celebrations -->
     <section id="events" class="section events-section">
       <div class="container">
         <div class="section-header">
-          <p class="eyebrow">The Celebration</p>
+          <p class="eyebrow">The Celebrations</p>
           <h2 class="section-title">Wedding Schedule</h2>
-          <p class="section-subtitle">
-            Join us for the auspicious Muhurta and wedding festivities at Amraban Resort.
-          </p>
         </div>
 
         <div class="events-list">
           <article class="event-card">
-            <p class="event-card__tag">Ceremony · Muhurta</p>
-            <h3 class="event-card__title">The Wedding</h3>
+            <h3 class="event-card__title">Lagna Samarambha</h3>
             <p class="event-card__subtitle">Antarpaat, Mangalashtak &amp; Saptapadi</p>
 
             <div class="event-card__details">
@@ -112,7 +154,7 @@
                 </div>
               </div>
               <div class="event-detail">
-                <span class="event-detail__label">Muhurat</span>
+                <span class="event-detail__label">Muhurta</span>
                 <div class="event-detail__value">
                   <strong>12:23 PM</strong>
                 </div>
@@ -122,10 +164,6 @@
                 <div class="event-detail__value">
                   <strong>Amraban Resort</strong>
                 </div>
-              </div>
-              <div class="event-detail">
-                <span class="event-detail__label">Attire</span>
-                <div class="event-detail__value">Coastal Traditional · Silks, Ivory &amp; Pastels</div>
               </div>
             </div>
 
@@ -148,47 +186,21 @@
       </div>
     </section>
 
-    <section id="moments" class="section gallery-section">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Moments</p>
-          <h2 class="section-title">Aditya &amp; Sharvari</h2>
-        </div>
-
-        <div class="gallery-grid">
-          <figure class="gallery-item">
-            <div class="gallery-item__frame">
-              <img class="gallery-item__img" src="../assets/sample-1.jpg" alt="Aditya and Sharvari moment 1" loading="lazy">
-            </div>
-            <figcaption class="gallery-item__caption">Coastal Calm</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <div class="gallery-item__frame">
-              <img class="gallery-item__img" src="../assets/sample-2.jpg" alt="Aditya and Sharvari moment 2" loading="lazy">
-            </div>
-            <figcaption class="gallery-item__caption">Together Always</figcaption>
-          </figure>
-          <figure class="gallery-item">
-            <div class="gallery-item__frame">
-              <img class="gallery-item__img" src="../assets/sample-3.jpg" alt="Aditya and Sharvari moment 3" loading="lazy">
-            </div>
-            <figcaption class="gallery-item__caption">February 2027</figcaption>
-          </figure>
-        </div>
-      </div>
-    </section>
-
+    <!-- Page 5: RSVP Section -->
     <section id="rsvp" class="section rsvp-section">
-      <div class="container">
-        <div class="section-header">
-          <p class="eyebrow">Kindly Respond</p>
-          <h2 class="section-title">RSVP</h2>
-          <p class="section-subtitle">
-            Please confirm your attendance below. Your downloadable invitation card will be ready right after submitting.
-          </p>
-        </div>
+      <div class="rsvp-section__media" aria-hidden="true">
+        <img class="rsvp-section__bg" src="../assets/rsvp-bg.jpg" alt="" loading="lazy">
+      </div>
+      <div class="rsvp-section__scrim" aria-hidden="true"></div>
 
+      <div class="container">
         <div class="rsvp-card">
+          <div class="rsvp-card__header">
+            <p class="eyebrow">Kindly Respond</p>
+            <h2 class="section-title">RSVP</h2>
+            <p class="section-subtitle">We'd love to know if you can join us!</p>
+          </div>
+
           <form
             data-rsvp-form
             data-card-pdf="../assets/card-wedding.pdf"
@@ -245,7 +257,7 @@
                   class="rsvp-event-row"
                   data-event-row
                   data-event-key="wedding"
-                  data-event-label="Wedding Ceremony"
+                  data-event-label="Lagna Samarambha"
                 >
                   <label class="rsvp-event-row__check" for="attend-wedding">
                     <input
@@ -257,7 +269,7 @@
                       data-event-checkbox
                     >
                     <span>
-                      <span class="rsvp-event-row__title">Wedding Ceremony</span>
+                      <span class="rsvp-event-row__title">Lagna Samarambha</span>
                       <span class="rsvp-event-row__meta">Sun, 21 Feb · Muhurat 12:23 PM · Amraban Resort</span>
                     </span>
                   </label>
@@ -269,7 +281,7 @@
                         class="stepper__btn"
                         type="button"
                         data-stepper="dec"
-                        aria-label="Decrease guest count for Wedding Ceremony"
+                        aria-label="Decrease guest count for Lagna Samarambha"
                       >−</button>
                       <input
                         class="stepper__input"
@@ -280,13 +292,13 @@
                         max="10"
                         readonly
                         data-guest-count
-                        aria-label="Guest count for Wedding Ceremony"
+                        aria-label="Guest count for Lagna Samarambha"
                       >
                       <button
                         class="stepper__btn"
                         type="button"
                         data-stepper="inc"
-                        aria-label="Increase guest count for Wedding Ceremony"
+                        aria-label="Increase guest count for Lagna Samarambha"
                       >+</button>
                     </div>
                   </div>
@@ -320,7 +332,7 @@
             </div>
             <h3 class="rsvp-confirmation__title" data-confirm-name>Thank you</h3>
             <p class="rsvp-confirmation__message" data-confirm-message>
-              Your response has been recorded.
+              Your response has been recorded. We look forward to celebrating with you!
             </p>
 
             <div class="rsvp-confirmation__summary" data-confirm-summary></div>
@@ -355,8 +367,8 @@
   </main>
 
   <footer class="footer">
-    <p class="footer__monogram">A <span>&amp;</span> S</p>
-    <p class="footer__meta">Amraban Resort · February 2027</p>
+    <p class="footer__monogram">A<span>&amp;</span>S</p>
+    <p class="footer__meta">February 2027</p>
   </footer>
 
   <audio data-bg-music src="../assets/music.mp3" loop preload="metadata"></audio>

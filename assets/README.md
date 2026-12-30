@@ -1,16 +1,15 @@
 # Assets Directory
 
-Place your final media and static PDF invitation cards in this folder using the exact filenames below. All four invitation pages and the shared scripts reference these paths automatically.
+All four invitation pages and the shared scripts reference the files in this folder automatically.
 
 ## Media & Invitation Card Files
 
 | Filename | Type | Used By | Notes |
 | --- | --- | --- | --- |
-| `hero.jpg` | Image (JPEG/WebP) | All invite pages (Hero background & Open Graph preview) | Recommended: `1440x960` or `1920x1280` optimized (`< 500 KB`). Placeholder currently included for testing. |
-| `sample-1.jpg` | Image (JPEG/WebP) | Moments photo gallery (slot 1) | Recommended: `4:5` portrait (`900x1125`). Replace with real couple/venue photo. |
-| `sample-2.jpg` | Image (JPEG/WebP) | Moments photo gallery (slot 2) | Recommended: `4:5` portrait (`900x1125`). Replace with real couple/venue photo. |
-| `sample-3.jpg` | Image (JPEG/WebP) | Moments photo gallery (slot 3) | Recommended: `4:5` portrait (`900x1125`). Replace with real couple/venue photo. |
-| `music.mp3` | Audio (MP3) | Optional floating music toggle | Recommended: soft instrumental track (`< 2 MB`, 128 kbps). If omitted, the floating music toggle hides itself gracefully without errors. |
+| `hero.jpg` | Image (JPEG) | Page 1 Hero background & Open Graph preview | Full-bleed hero photo with subtle warm/dark gradient scrim. |
+| `couple-photo.jpg` | Image (JPEG) | Page 2 Couple Photo section | Displayed with `object-fit: cover; object-position: top;` inside a muted gold hairline frame. |
+| `rsvp-bg.jpg` | Image (JPEG) | Page 5 RSVP section background | Displayed behind the frosted translucent RSVP card. |
+| `music.mp3` | Audio (MP3) | Optional floating music toggle | Recommended: soft instrumental track (`< 2 MB`, 128 kbps). Auto-hides gracefully if omitted, and starts cleanly on unlock/first tap once added. |
 | `card-simant-pujan-wedding.pdf` | PDF | `/simant-pujan-wedding/` | Downloaded after RSVP on the Simant Pujan + Wedding page. |
 | `card-wedding.pdf` | PDF | `/wedding/` | Downloaded after RSVP on the Wedding-only page. |
 | `card-simant-pujan-wedding-reception.pdf` | PDF | `/simant-pujan-wedding-reception/` | Downloaded after RSVP on the Simant Pujan + Wedding + Reception page. |
@@ -18,4 +17,5 @@ Place your final media and static PDF invitation cards in this folder using the 
 
 ## Deployment Tips (Cloudflare Pages)
 
-1. **WhatsApp Link Preview Image**: Once deployed to your Cloudflare Pages domain (for example, `https://your-site.pages.dev`), update the `og:image` meta tag in each HTML file to the full absolute HTTPS URL (`https://your-site.pages.dev/assets/hero.jpg`) so WhatsApp displays the hero preview thumbnail reliably.
+1. **Invitation Passcode**: Change `INVITE_PASSWORD` at the top of `/app.js` anytime (for example, to lock the site as a private keepsake after the wedding).
+2. **WhatsApp Link Preview Image**: Once deployed to your Cloudflare Pages domain, update the `og:image` meta tag in each HTML file to the full absolute HTTPS URL (`https://your-site.pages.dev/assets/hero.jpg`).

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Konkan Coastal Minimalist Wedding Invitation — Shared Stylesheet
+   Minimalist Konkan Wedding Invitation — Shared Stylesheet
    Palette:
      - Warm Sand / Ivory:      #FAF7F2
      - Laterite / Terracotta:  #A04E3A
@@ -66,6 +66,135 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
+}
+
+body.is-locked {
+  overflow: hidden;
+  touch-action: none;
+}
+
+/* ==========================================================================
+   Minimalist Passcode Lock Screen Overlay
+   ========================================================================== */
+.passcode-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px;
+  background:
+    radial-gradient(circle at top right, rgba(200, 169, 106, 0.16), transparent 46%),
+    radial-gradient(circle at bottom left, rgba(160, 78, 58, 0.09), transparent 48%),
+    var(--bg-ivory);
+  opacity: 1;
+  transition: opacity 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.passcode-gate.is-unlocking {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.passcode-gate__frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid var(--gold-hairline);
+  border-radius: 14px;
+  pointer-events: none;
+}
+
+.passcode-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 40px 26px 34px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--gold-hairline-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.passcode-card__invocation {
+  font-family: "Noto Sans Devanagari", var(--font-serif), serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.08em;
+  color: var(--terracotta);
+  margin-bottom: 10px;
+}
+
+.passcode-card__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.15rem, 8vw, 2.85rem);
+  font-weight: 500;
+  line-height: 1.08;
+  color: var(--konkan-green);
+}
+
+.passcode-card__title span {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.passcode-card__sub {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--ink-secondary);
+}
+
+.passcode-form {
+  margin-top: 26px;
+  display: grid;
+  gap: 14px;
+}
+
+.passcode-form__input {
+  width: 100%;
+  min-height: 50px;
+  padding: 12px 16px;
+  text-align: center;
+  letter-spacing: 0.16em;
+  border: 1px solid var(--gold-hairline-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-ivory);
+  font-size: 0.96rem;
+  color: var(--ink-primary);
+  transition: border-color var(--transition-base), background-color var(--transition-base);
+}
+
+.passcode-form__input::placeholder {
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+
+.passcode-form__input:focus {
+  outline: none;
+  border-color: var(--konkan-green);
+  background-color: var(--white);
+}
+
+.passcode-form__btn {
+  width: 100%;
+  background-color: var(--konkan-green);
+  border-color: var(--konkan-green);
+  color: var(--bg-ivory);
+}
+
+.passcode-form__btn:hover {
+  background-color: var(--konkan-green-dark);
+  border-color: var(--konkan-green-dark);
+}
+
+.passcode-form__error {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(160, 78, 58, 0.35);
+  background-color: var(--terracotta-soft);
+  color: var(--terracotta-dark);
+  font-size: 0.84rem;
 }
 
 img,
@@ -257,7 +386,7 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: center 45%;
   opacity: 0;
   transform: scale(1);
   transition: opacity 900ms ease;
@@ -288,10 +417,9 @@ p {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(24, 38, 30, 0.42) 0%,
-    rgba(24, 38, 30, 0.28) 38%,
-    rgba(24, 38, 30, 0.68) 78%,
-    rgba(22, 33, 27, 0.88) 100%
+    rgba(18, 28, 22, 0.52) 0%,
+    rgba(18, 28, 22, 0.34) 45%,
+    rgba(18, 28, 22, 0.62) 100%
   );
 }
 
@@ -326,19 +454,22 @@ p {
 }
 
 .hero__invocation {
-  font-family: var(--font-serif);
-  font-size: 0.96rem;
-  letter-spacing: 0.14em;
-  color: rgba(250, 247, 242, 0.85);
+  font-family: "Noto Sans Devanagari", var(--font-serif), serif;
+  font-size: 0.98rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--bg-ivory);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
   margin-bottom: 18px;
 }
 
 .hero__eyebrow {
-  font-size: 0.72rem;
-  font-weight: 500;
+  font-size: 0.74rem;
+  font-weight: 600;
   letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: #E7D2A3;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.4);
   margin-bottom: 14px;
 }
 
@@ -349,13 +480,14 @@ p {
   line-height: 1.02;
   letter-spacing: 0.02em;
   color: var(--bg-ivory);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 
 .hero__amp {
   display: inline-block;
   font-style: italic;
   font-weight: 400;
-  color: var(--gold);
+  color: #E2C68B;
   margin-inline: 0.14em;
 }
 
@@ -364,15 +496,16 @@ p {
   height: 1px;
   background-color: var(--gold);
   margin-block: 22px;
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .hero__meta {
-  font-size: 0.92rem;
-  font-weight: 400;
-  letter-spacing: 0.12em;
+  font-size: 0.94rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(250, 247, 242, 0.92);
+  color: var(--bg-ivory);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 
 .hero__location {
@@ -380,7 +513,8 @@ p {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 1.2rem;
-  color: rgba(250, 247, 242, 0.84);
+  color: var(--bg-ivory);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
 }
 
 .hero__actions {
@@ -397,10 +531,12 @@ p {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  font-size: 0.68rem;
+  font-size: 0.7rem;
+  font-weight: 500;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(250, 247, 242, 0.72);
+  color: rgba(250, 247, 242, 0.9);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
   transition: color var(--transition-base);
 }
 
@@ -412,6 +548,40 @@ p {
   width: 1px;
   height: 28px;
   background: linear-gradient(180deg, var(--gold) 0%, transparent 100%);
+}
+
+/* ==========================================================================
+   Page 2: Dedicated Couple Photo Section
+   ========================================================================== */
+.couple-section {
+  background-color: var(--bg-ivory);
+  padding-block: 64px 20px;
+}
+
+.couple-photo {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 12px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+}
+
+.couple-photo__frame {
+  position: relative;
+  aspect-ratio: 11 / 14;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(200, 169, 106, 0.55);
+  background-color: var(--bg-sand);
+}
+
+.couple-photo__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 /* ==========================================================================
@@ -584,57 +754,6 @@ p {
 }
 
 /* ==========================================================================
-   Minimalist 3-Photo Moments Gallery Strip
-   ========================================================================== */
-.gallery-section {
-  background-color: var(--bg-ivory);
-  border-bottom: 1px solid var(--gold-hairline);
-}
-
-.gallery-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 18px;
-}
-
-.gallery-item {
-  margin: 0;
-  background-color: var(--bg-card);
-  border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius-lg);
-  padding: 10px;
-  box-shadow: var(--shadow-soft);
-}
-
-.gallery-item__frame {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  border-radius: 12px;
-  background-color: var(--bg-sand);
-}
-
-.gallery-item__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.gallery-item:hover .gallery-item__img {
-  transform: scale(1.03);
-}
-
-.gallery-item__caption {
-  padding: 12px 6px 4px;
-  text-align: center;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.02rem;
-  color: var(--ink-secondary);
-}
-
-/* ==========================================================================
    Buttons
    ========================================================================== */
 .btn {
@@ -725,20 +844,83 @@ p {
 }
 
 /* ==========================================================================
-   RSVP Section & Form
+   RSVP Section & Form (With Translucent Card Over rsvp-bg.jpg)
    ========================================================================== */
 .rsvp-section {
-  background-color: var(--bg-ivory);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--konkan-green-dark);
+}
+
+.rsvp-section__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.rsvp-section__bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.rsvp-section__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(250, 247, 242, 0.18) 0%,
+    rgba(250, 247, 242, 0.14) 50%,
+    rgba(18, 28, 22, 0.22) 100%
+  );
+}
+
+.rsvp-section .container {
+  position: relative;
+  z-index: 2;
 }
 
 .rsvp-card {
   max-width: 600px;
   margin-inline: auto;
-  background-color: var(--bg-card);
-  border: 1px solid var(--gold-hairline);
+  background-color: rgba(250, 247, 242, 0.58);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(250, 247, 242, 0.65);
   border-radius: var(--radius-lg);
-  padding: 32px 22px;
-  box-shadow: var(--shadow-soft);
+  padding: 34px 22px;
+  box-shadow: 0 12px 40px rgba(18, 28, 22, 0.18);
+  color: #2A2A2A;
+}
+
+.rsvp-card__header {
+  text-align: center;
+  padding-bottom: 24px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid rgba(200, 169, 106, 0.65);
+}
+
+.rsvp-card__header .eyebrow {
+  margin-bottom: 8px;
+  color: #8E3E2B;
+  font-weight: 600;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.85);
+}
+
+.rsvp-card__header .section-title {
+  color: #1F382B;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.85);
+}
+
+.rsvp-card__header .section-subtitle {
+  margin-top: 10px;
+  color: #2A2A2A;
+  font-weight: 500;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.85);
 }
 
 .form-group {
@@ -751,15 +933,16 @@ p {
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--konkan-green);
+  color: #1F382B;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.85);
   margin-bottom: 9px;
 }
 
 .form-label__optional {
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: none;
-  color: var(--ink-muted);
+  color: #2A2A2A;
   margin-left: 4px;
 }
 
@@ -767,17 +950,17 @@ p {
 .form-textarea {
   width: 100%;
   padding: 13px 15px;
-  border: 1px solid var(--gold-hairline-strong);
+  border: 1px solid rgba(44, 76, 59, 0.34);
   border-radius: var(--radius-md);
-  background-color: var(--bg-ivory);
+  background-color: rgba(250, 247, 242, 0.94);
   font-size: 0.95rem;
-  color: var(--ink-primary);
+  color: #2A2A2A;
   transition: border-color var(--transition-base), background-color var(--transition-base);
 }
 
 .form-input::placeholder,
 .form-textarea::placeholder {
-  color: var(--ink-muted);
+  color: #5E5A53;
 }
 
 .form-input:focus,
@@ -820,12 +1003,12 @@ p {
   justify-content: center;
   min-height: 48px;
   padding: 10px 14px;
-  border: 1px solid var(--gold-hairline-strong);
+  border: 1px solid rgba(44, 76, 59, 0.34);
   border-radius: var(--radius-md);
-  background-color: var(--bg-ivory);
+  background-color: rgba(250, 247, 242, 0.94);
   font-size: 0.86rem;
   font-weight: 500;
-  color: var(--ink-secondary);
+  color: #2A2A2A;
   cursor: pointer;
   transition:
     background-color var(--transition-base),
@@ -855,15 +1038,15 @@ p {
   flex-direction: column;
   gap: 14px;
   padding: 16px;
-  border: 1px solid var(--gold-hairline);
+  border: 1px solid rgba(44, 76, 59, 0.28);
   border-radius: var(--radius-md);
-  background-color: var(--bg-ivory);
+  background-color: rgba(250, 247, 242, 0.94);
   transition: border-color var(--transition-base), background-color var(--transition-base);
 }
 
 .rsvp-event-row.is-attending {
   border-color: var(--konkan-green);
-  background-color: var(--white);
+  background-color: rgba(250, 247, 242, 0.96);
 }
 
 .rsvp-event-row__check {
@@ -880,7 +1063,7 @@ p {
   height: 22px;
   margin-top: 2px;
   flex-shrink: 0;
-  border: 1.5px solid var(--gold-hairline-strong);
+  border: 1.5px solid rgba(44, 76, 59, 0.58);
   border-radius: 5px;
   background-color: var(--white);
   display: grid;
@@ -914,14 +1097,14 @@ p {
   font-size: 1.24rem;
   font-weight: 600;
   line-height: 1.2;
-  color: var(--ink-primary);
+  color: #2A2A2A;
 }
 
 .rsvp-event-row__meta {
   display: block;
   margin-top: 2px;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
+  font-size: 0.82rem;
+  color: #4A4741;
 }
 
 .rsvp-event-row__count {
@@ -929,7 +1112,7 @@ p {
   align-items: center;
   justify-content: space-between;
   padding-top: 12px;
-  border-top: 1px solid var(--gold-hairline);
+  border-top: 1px solid rgba(200, 169, 106, 0.5);
 }
 
 .rsvp-event-row__count.is-disabled {
@@ -937,14 +1120,15 @@ p {
 }
 
 .rsvp-event-row__count-label {
-  font-size: 0.82rem;
-  color: var(--ink-secondary);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #2A2A2A;
 }
 
 .stepper {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--gold-hairline-strong);
+  border: 1px solid rgba(44, 76, 59, 0.36);
   border-radius: var(--radius-pill);
   background-color: var(--bg-ivory);
   overflow: hidden;
@@ -956,7 +1140,7 @@ p {
   border: 0;
   background: transparent;
   font-size: 1.05rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--konkan-green);
   cursor: pointer;
   display: grid;
@@ -980,14 +1164,16 @@ p {
   background: transparent;
   font-size: 0.92rem;
   font-weight: 600;
-  color: var(--ink-primary);
+  color: #2A2A2A;
   pointer-events: none;
 }
 
 .form-hint {
   margin-top: 10px;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #2A2A2A;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.85);
 }
 
 .form-error {
@@ -1037,21 +1223,24 @@ p {
 
 .rsvp-confirmation__title {
   font-size: clamp(1.85rem, 5vw, 2.3rem);
-  color: var(--konkan-green);
+  color: #1F382B;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.85);
 }
 
 .rsvp-confirmation__message {
   margin-top: 10px;
-  font-size: 0.94rem;
-  color: var(--ink-secondary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #2A2A2A;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.85);
 }
 
 .rsvp-confirmation__summary {
   margin: 22px 0;
   padding: 16px 18px;
   border-radius: var(--radius-md);
-  border: 1px solid var(--gold-hairline);
-  background-color: var(--bg-ivory);
+  border: 1px solid rgba(44, 76, 59, 0.28);
+  background-color: rgba(250, 247, 242, 0.94);
   text-align: left;
   font-size: 0.88rem;
   display: grid;
@@ -1065,19 +1254,21 @@ p {
 }
 
 .rsvp-confirmation__summary-key {
-  color: var(--ink-muted);
+  color: #4A4741;
 }
 
 .rsvp-confirmation__summary-val {
   font-weight: 600;
-  color: var(--ink-primary);
+  color: #2A2A2A;
   text-align: right;
 }
 
 .rsvp-confirmation__download-note {
   margin-bottom: 14px;
-  font-size: 0.82rem;
-  color: var(--ink-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #2A2A2A;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.85);
 }
 
 .rsvp-confirmation__actions {
@@ -1089,8 +1280,10 @@ p {
   background: none;
   border: 0;
   padding: 8px;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #1F382B;
+  text-shadow: 0 1px 6px rgba(250, 247, 242, 0.85);
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
@@ -1329,13 +1522,20 @@ p {
     gap: 28px;
   }
 
-  .event-card {
-    padding: 38px 36px 34px;
+  .couple-section {
+    padding-block: 84px 28px;
   }
 
-  .gallery-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 20px;
+  .couple-photo {
+    padding: 16px;
+  }
+
+  .passcode-card {
+    padding: 48px 38px 40px;
+  }
+
+  .event-card {
+    padding: 38px 36px 34px;
   }
 
   .rsvp-card {
@@ -1375,9 +1575,5 @@ p {
 
   .hero__petals {
     display: none;
-  }
-
-  .gallery-item:hover .gallery-item__img {
-    transform: none;
   }
 }
